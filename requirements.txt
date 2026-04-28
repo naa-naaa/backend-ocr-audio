@@ -1,0 +1,48 @@
+# RetailIQ OCR & Voice — Required Dependencies
+# Install with: pip install -r requirements.txt
+
+# ── Core ──────────────────────────────────────────────────
+anthropic>=0.25.0           # Claude Vision API for OCR
+Pillow>=10.0.0              # Image loading and processing
+python-multipart>=0.0.9     # FastAPI file upload support
+fastapi>=0.110.0            # API framework
+uvicorn[standard]>=0.29.0   # ASGI server
+pydantic>=2.0.0             # Data validation
+
+# ── OCR ───────────────────────────────────────────────────
+pytesseract>=0.3.10         # Tesseract OCR fallback (requires system tesseract)
+pdf2image>=1.17.0           # PDF → image conversion (optional, for PDF contract notes)
+# System requirement: sudo apt install tesseract-ocr tesseract-ocr-hin
+
+# ── QR Code ───────────────────────────────────────────────
+pyzbar>=0.1.9               # QR code decoder (faster than jsQR for server-side)
+# System requirement (Linux): sudo apt install libzbar0
+# System requirement (Mac): brew install zbar
+
+# ── Audio Conversion ─────────────────────────────────────
+pydub>=0.25.1               # Audio format conversion (WebM/OGG/MP4 → WAV)
+# System requirement: ffmpeg must be installed
+#   Ubuntu/Debian: sudo apt install ffmpeg
+#   macOS:         brew install ffmpeg
+#   Windows:       choco install ffmpeg  OR  download from https://ffmpeg.org/download.html
+
+# ── Voice / Whisper ───────────────────────────────────────
+faster-whisper>=1.0.0       # Faster Whisper (CTranslate2 backend) — primary
+# OR: openai-whisper>=20231117  # Original OpenAI Whisper (slower)
+openai>=1.0.0               # OpenAI Whisper API fallback (optional)
+
+# ── GPU Acceleration (for RTX 4050) ──────────────────────
+# Install separately with CUDA:
+# pip install torch --index-url https://download.pytorch.org/whl/cu121
+# ctranslate2>=4.0.0 is installed automatically with faster-whisper
+
+# ── Testing ───────────────────────────────────────────────
+pytest>=8.0.0
+pytest-asyncio>=0.23.0
+httpx>=0.27.0               # For testing FastAPI endpoints
+
+# ── Already in your backend (don't re-install) ────────────
+# These are listed for reference only — comment out if already in main requirements.txt
+# psycopg2-binary>=2.9.0
+# redis>=5.0.0
+# celery>=5.3.0
